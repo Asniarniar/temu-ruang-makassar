@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CariRouteImport } from './routes/cari'
+import { Route as DaftarRouteImport } from './routes/daftar'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as TempatIdRouteImport } from './routes/tempat.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CariRoute = CariRouteImport.update({
+  id: '/cari',
+  path: '/cari',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DaftarRoute = DaftarRouteImport.update({
+  id: '/daftar',
+  path: '/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TempatIdRoute = TempatIdRouteImport.update({
+  id: '/tempat/$id',
+  path: '/tempat/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cari': typeof CariRoute
+  '/daftar': typeof DaftarRoute
+  '/dashboard': typeof DashboardRoute
+  '/masuk': typeof MasukRoute
+  '/tempat/$id': typeof TempatIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cari': typeof CariRoute
+  '/daftar': typeof DaftarRoute
+  '/dashboard': typeof DashboardRoute
+  '/masuk': typeof MasukRoute
+  '/tempat/$id': typeof TempatIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cari': typeof CariRoute
+  '/daftar': typeof DaftarRoute
+  '/dashboard': typeof DashboardRoute
+  '/masuk': typeof MasukRoute
+  '/tempat/$id': typeof TempatIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cari' | '/daftar' | '/dashboard' | '/masuk' | '/tempat/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cari' | '/daftar' | '/dashboard' | '/masuk' | '/tempat/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/cari'
+    | '/daftar'
+    | '/dashboard'
+    | '/masuk'
+    | '/tempat/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CariRoute: typeof CariRoute
+  DaftarRoute: typeof DaftarRoute
+  DashboardRoute: typeof DashboardRoute
+  MasukRoute: typeof MasukRoute
+  TempatIdRoute: typeof TempatIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cari': {
+      id: '/cari'
+      path: '/cari'
+      fullPath: '/cari'
+      preLoaderRoute: typeof CariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daftar': {
+      id: '/daftar'
+      path: '/daftar'
+      fullPath: '/daftar'
+      preLoaderRoute: typeof DaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tempat/$id': {
+      id: '/tempat/$id'
+      path: '/tempat/$id'
+      fullPath: '/tempat/$id'
+      preLoaderRoute: typeof TempatIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CariRoute: CariRoute,
+  DaftarRoute: DaftarRoute,
+  DashboardRoute: DashboardRoute,
+  MasukRoute: MasukRoute,
+  TempatIdRoute: TempatIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
